@@ -1,5 +1,6 @@
 import { signInWithGitHub, signOut } from "@/app/auth/actions";
-import { PostForm } from "@/components/post-form";
+import { postService } from "@/app/services/actions";
+import { ServiceForm } from "@/components/service-form";
 import { getViewer } from "@/lib/supabase-server";
 
 export async function NavAuth({ next }: { next: string }) {
@@ -31,7 +32,11 @@ export async function PostPanel({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const [viewer, { login }] = await Promise.all([getViewer(), searchParams]);
-  if (viewer) return <PostForm />;
+  if (viewer) {
+    return (
+      <ServiceForm action={postService} submitLabel="서비스 올리기" pendingLabel="올리는 중…" />
+    );
+  }
 
   return (
     <form className="sheet notice" action={signInWithGitHub}>

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { signInWithGitHub } from "@/app/auth/actions";
 import { DeleteFeedback } from "@/components/delete-feedback";
+import { DeleteService } from "@/components/delete-service";
 import { FeedbackForm } from "@/components/feedback-form";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { type FeedbackKind, KIND_LABEL } from "@/lib/feedback";
@@ -72,6 +74,14 @@ async function ServiceDetail({ params }: Pick<Props, "params">) {
                 </time>
                 에 올렸어요
               </p>
+              {viewer?.id === service.owner_id && (
+                <div className="detail__owner">
+                  <Link className="textbtn" href={`/services/${service.id}/edit`}>
+                    수정하기
+                  </Link>
+                  <DeleteService id={service.id} />
+                </div>
+              )}
             </div>
             <FeedbackPanel serviceId={service.id} viewer={viewer} />
           </div>

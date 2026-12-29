@@ -1,15 +1,24 @@
 "use client";
 
 import { useActionState, useEffect, useRef } from "react";
-import { type PostState, postService } from "@/app/services/actions";
-import { LIMITS } from "@/lib/service-input";
+import type { ServiceFormState } from "@/app/services/actions";
+import { LIMITS, type ServiceInput } from "@/lib/service-input";
 
-const initialState: PostState = { status: "idle" };
+const initialState: ServiceFormState = { status: "idle" };
 
-export function PostForm() {
-  const [state, formAction, pending] = useActionState(postService, initialState);
+type Props = {
+  action: (previous: ServiceFormState, formData: FormData) => Promise<ServiceFormState>;
+  /** 수정할 때 처음 채워둘 내용 */
+  initialValues?: ServiceInput;
+  submitLabel: string;
+  pendingLabel: string;
+};
+
+/** 서비스를 올리거나 수정하는 양식 */
+export function ServiceForm({ action, initialValues, submitLabel, pendingLabel }: Props) {
+  const [state, formAction, pending] = useActionState(action, initialState);
   const formRef = useRef<HTMLFormElement>(null);
-  const { errors, values } = state;
+  const { errors, values = initialValues } = state;
 
   useEffect(() => {
     if (state.errors) {
@@ -52,7 +61,7 @@ export function PostForm() {
         <FieldError name="description" message={errors?.description} />
       </div>
       <button className="btn btn--primary" type="submit" disabled={pending}>
-        {pending ? "올리는 중…" : "서비스 올리기"}
+        {pending ? pendingLabel : submitLabel}
       </button>
       <p className="form__help" aria-live="polite">
         {!pending && state.message}
