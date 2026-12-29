@@ -16,6 +16,12 @@ npm run dev
 
 `.env.local`에 Supabase 프로젝트 주소와 공개 키를 넣습니다. 비워 두면 게시판이 빈 상태로 보입니다.
 
+## GitHub 로그인 설정
+
+1. GitHub의 Settings > Developer settings > OAuth Apps에서 앱을 만듭니다. Authorization callback URL은 `https://<프로젝트 ID>.supabase.co/auth/v1/callback`입니다.
+2. Supabase 대시보드의 Authentication > Sign In / Providers > GitHub를 켜고 Client ID와 Client Secret을 넣습니다.
+3. Authentication > URL Configuration의 Redirect URLs에 `http://localhost:3000/auth/callback`을 추가합니다. 배포하면 배포 주소의 `/auth/callback`도 추가합니다.
+
 ## 데이터베이스
 
 테이블과 권한은 `supabase/migrations`에 있습니다.
@@ -30,4 +36,4 @@ npm run dev
 
 ## 아직 없는 것
 
-로그인, 서비스 등록, 서비스 상세 화면, 피드백 남기기
+서비스 등록, 서비스 상세 화면, 피드백 남기기

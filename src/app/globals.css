@@ -32,6 +32,14 @@ h3 { font: 500 var(--text-title)/1.35 var(--font-body); letter-spacing: 0; }
 /* 머리글 */
 .nav { background: var(--color-paper-3); }
 .nav__row { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
+.nav nav { display: flex; align-items: center; gap: var(--space-lg); }
+.nav__viewer { display: flex; align-items: center; gap: var(--space-md); }
+.nav__name { max-width: 16ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.textbtn { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font-weight: 500; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.16em; cursor: pointer; }
+.textbtn:hover { text-decoration-thickness: 2px; }
+.textbtn:active { color: var(--color-muted); }
+.textbtn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.textbtn:disabled { opacity: 0.55; cursor: not-allowed; }
 .nav nav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; white-space: nowrap; }
 .nav a:hover, .foot a:hover, .notice a:hover, .card a:hover { text-decoration-thickness: 2px; }
 .wordmark { font: 400 1.75rem/1 var(--font-wordmark); text-transform: uppercase; text-decoration: none; white-space: nowrap; }
@@ -58,6 +66,8 @@ h3 { font: 500 var(--text-title)/1.35 var(--font-body); letter-spacing: 0; }
 .notice { display: grid; gap: var(--space-md); align-content: center; min-height: 22rem; padding: var(--space-2xl); }
 .notice a { white-space: nowrap; }
 .notice__head { font: 400 var(--text-display-s)/1.15 var(--font-display); }
+.notice .btn { justify-self: start; }
+.notice__error { color: var(--color-error); font-weight: 500; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); margin: 0; padding: 0; list-style: none; }
 .card { display: grid; gap: var(--space-xs); grid-template-rows: auto auto 1fr auto; min-height: 18rem; padding: var(--space-xl); }
 .card__url { font-size: var(--text-sm); overflow-wrap: anywhere; }
@@ -105,6 +115,8 @@ h3 { font: 500 var(--text-title)/1.35 var(--font-body); letter-spacing: 0; }
   .kinds > * { min-height: 16rem; }
 }
 @media (max-width: 40rem) {
+  .nav nav { gap: var(--space-md); }
+  .nav__name { display: none; }
   .cards { grid-template-columns: minmax(0, 1fr); }
   .paste { padding: 0; }
   .paste__service, .notice, .form, .kinds > * { padding: var(--space-lg); }

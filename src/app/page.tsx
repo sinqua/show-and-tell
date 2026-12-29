@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { NavAuth, PostPanel, PostPanelSkeleton } from "@/components/auth";
 import { Board, BoardSkeleton } from "@/components/board";
-import { PostForm } from "@/components/post-form";
 
-export default function Home() {
+export default function Home({ searchParams }: PageProps<"/">) {
   return (
     <>
       <header className="nav">
@@ -13,6 +13,9 @@ export default function Home() {
           </Link>
           <nav aria-label="주요 메뉴">
             <a href="#post">서비스 올리기</a>
+            <Suspense>
+              <NavAuth />
+            </Suspense>
           </nav>
         </div>
       </header>
@@ -94,7 +97,9 @@ export default function Home() {
               <h2>내 서비스 붙이기</h2>
               <p className="lead">주소, 이름, 설명이면 충분해요.</p>
             </div>
-            <PostForm />
+            <Suspense fallback={<PostPanelSkeleton />}>
+              <PostPanel searchParams={searchParams} />
+            </Suspense>
           </div>
         </section>
       </main>
