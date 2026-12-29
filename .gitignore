@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+!.env.example
+
+# hallmark 디자인 스킬 (README 참고)
+/.claude/skills/hallmark/

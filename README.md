@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Show and Tell
 
-## Getting Started
+직접 만든 웹서비스의 주소와 설명을 올리면, 다른 사람들이 **잘한 점**과 **제안**으로 반응하는 웹사이트입니다.
 
-First, run the development server:
+Next.js(App Router), React, TypeScript, Supabase를 씁니다.
+
+## 시작하기
+
+Node.js 22 이상을 권장합니다.
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`.env.local`에 Supabase 프로젝트 주소와 공개 키를 넣습니다. 비워 두면 게시판이 빈 상태로 보입니다.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 데이터베이스
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+테이블과 권한은 `supabase/migrations`에 있습니다.
 
-## Learn More
+- 읽기: 누구나
+- 서비스 등록: 로그인한 사람
+- 피드백: 익명 가능. 익명 글은 스팸 확인을 거쳐 서버가 저장합니다
 
-To learn more about Next.js, take a look at the following resources:
+## 디자인
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+기준은 `DESIGN.md`에 있습니다. [hallmark](https://github.com/Nutlope/hallmark) 스킬은 저장소에 포함하지 않으므로, 쓰려면 `skills/hallmark` 폴더를 `.claude/skills/hallmark`에 복사하세요.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 아직 없는 것
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+로그인, 서비스 등록, 서비스 상세 화면, 피드백 남기기
