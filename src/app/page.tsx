@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { PostPanel, PostPanelSkeleton } from "@/components/auth";
 import { Board, BoardSkeleton } from "@/components/board";
+import { LatestService, LatestServiceSkeleton } from "@/components/latest-service";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 
 export default function Home({ searchParams }: PageProps<"/">) {
@@ -30,24 +31,9 @@ export default function Home({ searchParams }: PageProps<"/">) {
               </div>
             </div>
 
-            <figure className="paste" data-slot="hero" data-kind="product">
-              <div className="sheet paste__service">
-                <h2 className="paste__title">동네 책방 지도</h2>
-                <p className="paste__url">bookmap.example.com</p>
-                <p className="paste__desc">
-                  걸어서 갈 수 있는 작은 책방을 지도에서 찾아줍니다.
-                </p>
-              </div>
-              <div className="sheet sheet--fluoro paste__praise">
-                <strong>잘한 점</strong>
-                <p>첫 화면에서 바로 내 주변이 보여요.</p>
-              </div>
-              <div className="sheet paste__suggest">
-                <strong>제안</strong>
-                <p>지금 문을 연 곳만 골라볼 수 있으면 좋겠어요.</p>
-              </div>
-              <figcaption>이해를 돕기 위한 예시입니다.</figcaption>
-            </figure>
+            <Suspense fallback={<LatestServiceSkeleton />}>
+              <LatestService />
+            </Suspense>
           </div>
         </section>
 

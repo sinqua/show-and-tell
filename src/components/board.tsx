@@ -34,7 +34,7 @@ export async function Board() {
       {services.map((service) => (
         <li className="sheet card" key={service.id}>
           <h3>
-            <Link href={`/services/${service.id}`}>{service.title}</Link>
+            <Link className="card__link" href={`/services/${service.id}`}>{service.title}</Link>
           </h3>
           <p className="card__url">
             <a href={service.url} target="_blank" rel="noopener noreferrer nofollow ugc">
