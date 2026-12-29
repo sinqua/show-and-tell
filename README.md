@@ -6,7 +6,7 @@ Next.js(App Router), React, TypeScript, Supabase를 씁니다.
 
 ## 시작하기
 
-Node.js 22 이상을 권장합니다.
+Node.js 26을 씁니다. Vercel에서도 같은 버전으로 돕니다.
 
 ```bash
 npm install
