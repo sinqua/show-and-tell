@@ -71,7 +71,8 @@ h3 { font: 500 var(--text-title)/1.35 var(--font-body); letter-spacing: 0; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); margin: 0; padding: 0; list-style: none; }
 .card { display: grid; gap: var(--space-xs); grid-template-rows: auto auto 1fr auto; min-height: 18rem; padding: var(--space-xl); }
 .card__url { font-size: var(--text-sm); overflow-wrap: anywhere; }
-.card__desc { margin-top: var(--space-sm); }
+.card h3 { overflow-wrap: anywhere; }
+.card__desc { margin-top: var(--space-sm); white-space: pre-line; overflow-wrap: anywhere; }
 .card__counts { display: flex; gap: var(--space-lg); margin: var(--space-lg) 0 0; }
 .card__counts div { display: flex; gap: var(--space-xs); }
 .card__counts dt { font-weight: 500; }
@@ -95,8 +96,9 @@ h3 { font: 500 var(--text-title)/1.35 var(--font-body); letter-spacing: 0; }
 .field textarea { resize: vertical; }
 .field input::placeholder { color: var(--color-muted); opacity: 0.8; }
 .field input:focus-visible, .field textarea:focus-visible { outline-color: var(--color-focus); }
-.field input:user-invalid, .field textarea:user-invalid { border-color: var(--color-error); }
+.field [aria-invalid="true"] { border-color: var(--color-error); }
 .field input:disabled, .field textarea:disabled { opacity: 0.55; cursor: not-allowed; }
+.field__error { color: var(--color-error); font-size: var(--text-sm); }
 .form .btn { justify-self: start; }
 .form__help { min-height: 1lh; }
 
