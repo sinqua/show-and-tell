@@ -1,24 +1,12 @@
-import Link from "next/link";
 import { Suspense } from "react";
-import { NavAuth, PostPanel, PostPanelSkeleton } from "@/components/auth";
+import { PostPanel, PostPanelSkeleton } from "@/components/auth";
 import { Board, BoardSkeleton } from "@/components/board";
+import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 
 export default function Home({ searchParams }: PageProps<"/">) {
   return (
     <>
-      <header className="nav">
-        <div className="container nav__row">
-          <Link className="wordmark" href="/">
-            Show and Tell
-          </Link>
-          <nav aria-label="주요 메뉴">
-            <a href="#post">서비스 올리기</a>
-            <Suspense>
-              <NavAuth />
-            </Suspense>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader next="/" />
 
       <main id="main">
         <section className="hero fibre">
@@ -104,19 +92,7 @@ export default function Home({ searchParams }: PageProps<"/">) {
         </section>
       </main>
 
-      <footer className="foot">
-        <div className="container foot__row">
-          <p className="wordmark wordmark--mast">Show and Tell</p>
-          <ul>
-            <li>
-              <a href="#board">게시판 보기</a>
-            </li>
-            <li>
-              <a href="https://github.com/sinqua/show-and-tell">소스 코드</a>
-            </li>
-          </ul>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

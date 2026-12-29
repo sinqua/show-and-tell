@@ -2,12 +2,13 @@ import { signInWithGitHub, signOut } from "@/app/auth/actions";
 import { PostForm } from "@/components/post-form";
 import { getViewer } from "@/lib/supabase-server";
 
-export async function NavAuth() {
+export async function NavAuth({ next }: { next: string }) {
   const viewer = await getViewer();
 
   if (!viewer) {
     return (
       <form action={signInWithGitHub}>
+        <input type="hidden" name="next" value={next} />
         <button className="textbtn" type="submit">
           로그인
         </button>
@@ -34,6 +35,7 @@ export async function PostPanel({
 
   return (
     <form className="sheet notice" action={signInWithGitHub}>
+      <input type="hidden" name="next" value="/#post" />
       <p className="notice__head">로그인하고 올려주세요</p>
       <p>내가 올린 서비스를 나중에 고치거나 지울 수 있어요.</p>
       {login === "failed" && (

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { connection } from "next/server";
 import { type BoardService, listServices } from "@/lib/services";
 
@@ -33,11 +34,13 @@ export async function Board() {
       {services.map((service) => (
         <li className="sheet card" key={service.id}>
           <h3>
-            <a href={service.url} target="_blank" rel="noopener noreferrer nofollow ugc">
-              {service.title}
-            </a>
+            <Link href={`/services/${service.id}`}>{service.title}</Link>
           </h3>
-          <p className="card__url">{new URL(service.url).hostname}</p>
+          <p className="card__url">
+            <a href={service.url} target="_blank" rel="noopener noreferrer nofollow ugc">
+              {new URL(service.url).hostname}
+            </a>
+          </p>
           <p className="card__desc">{service.description}</p>
           <dl className="card__counts">
             <div>
